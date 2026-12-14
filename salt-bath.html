@@ -3,6 +3,7 @@
 <title>Salt Bath Designer — Roman &amp; Greek Himalayan Salt Soak Rooms | AuthenticPak Global</title>
 <meta name="description" content="Design a Roman thermae or Greek loutron style hot-soak room lined with Himalayan pink salt bricks. Live 3D preview, brick and bath-salt quantities, weights and pallets, then request a quote for builders, spas and hotels.">
 <link rel="canonical" href="https://global.authenticpakusa.com/salt-bath.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Salt Bath Designer","url":"https://global.authenticpakusa.com/salt-bath.html","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Design a Roman or Greek style Himalayan salt soak room in 3D and calculate salt bricks, bath salt, rose petals and rose water for a quote.","provider":{"@type":"Organization","name":"AuthenticPak Global","url":"https://global.authenticpakusa.com/","email":"agents@getservices.ai","telephone":"+1-313-729-1534"}},{"@type":"HowTo","name":"How to prepare a Rose & Salt Soak","step":[{"@type":"HowToStep","text":"Dissolve Himalayan pink bath salt in the hot water first."},{"@type":"HowToStep","text":"Add rose water, then scatter dried rose petals, in a mesh bag if the pool has a pump or filter."},{"@type":"HowToStep","text":"Soak 15 to 20 minutes, then rinse with fresh water."}],"supply":[{"@type":"HowToSupply","name":"Himalayan pink bath salt"},{"@type":"HowToSupply","name":"Dried red rose petals"},{"@type":"HowToSupply","name":"Rose water"}]}]}</script>
 <meta property="og:title" content="Salt Bath Designer — plan a Himalayan salt soak room">
 <meta property="og:image" content="https://authenticpak-global.pages.dev/img/Tiles-&-Bricks/10.png">
 <style>
@@ -152,6 +153,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .quote .help{color:#cfe3d8}.quote .help a,.quote a.inl{color:#fff}
 .quote .btn{background:#fff;color:var(--g2)}.quote .btn.alt{background:transparent;color:#fff;border-color:#fff}
 footer{padding:20px 0;font-size:14px;color:var(--mut)}
+@media print{.top,header,.ctrl,.orbit,.photos,.quote .row,.quote label,.quote .help,footer,.steam{display:none!important}.stage,.quote{background:#fff!important;color:#000!important}.stage .wrap{grid-template-columns:1fr}.stage h1,.quote h2,.stage .lede{color:#000!important}.quote pre{color:#000;background:#f4f4f4;max-height:none}.rose{break-inside:avoid}.view{max-height:9cm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <style>
 .rose{background:#fbe9ea;padding:36px 0}.rose .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center}
@@ -173,8 +175,8 @@ footer{padding:20px 0;font-size:14px;color:var(--mut)}
 <h2>Send this design for a quote</h2>
 <p style="max-width:65ch">Builders, spas, hotels and architects: we reply with a price that includes export packing and shipping to your port or site. Salt is mined at Khewra, Pakistan and made by our partner Pak Karwan International.</p>
 <label class="f" style="display:block;max-width:420px;font-weight:600">Ship to (city, country)<input id="dest" type="text" placeholder="e.g. Boston, USA" style="width:100%;min-height:44px;font-size:16px;padding:8px;border-radius:8px;border:0;margin-top:4px"></label>
-<div class="row"><a class="btn" id="wa" href="https://wa.me/13137291534">Get quote on WhatsApp</a><a class="btn alt" id="em" href="mailto:agents@getservices.ai">Email the spec</a><button class="btn alt" type="button" id="cp">Copy spec</button></div>
-<p class="help">WhatsApp +1 313-729-1534 · agents@getservices.ai. If the email button doesn't open your mail app, copy the spec and paste it into an email. <a href="/#quote">Other ways to order</a>.</p>
+<div class="row"><a class="btn" id="wa" href="https://wa.me/13137291534">Get quote on WhatsApp</a><a class="btn alt" id="em" href="mailto:agents@getservices.ai">Email the spec</a><button class="btn alt" type="button" id="cp">Copy spec</button><button class="btn alt" type="button" id="sh">Copy share link</button><button class="btn alt" type="button" id="pr">Print / save PDF</button></div>
+<p class="help">WhatsApp +1 313-729-1534 · agents@getservices.ai. If the email button doesn't open your mail app, copy the spec and paste it into an email. <b>Share link</b> saves this exact design so an architect, client or contractor opens the same room. <b>Print</b> gives a one-page spec sheet; choose "Save as PDF" in the print window. <a href="/#quote">Other ways to order</a>.</p>
 <pre id="spec"></pre>
 </div></section>
 <footer><div class="wrap">© AuthenticPak Global · <a href="/">All Himalayan salt products</a> · <a href="/blog/">Blog</a></div></footer>
@@ -309,11 +311,15 @@ ${r.petals?'Rose soak (Flower of Heaven): '+fmt(r.petals)+' g petals, '+fmt(r.rw
 }
 const IDS=['L','W','H','PL','PW','PD','walls','cov','col','brick','waste','conc','dest'];
 function save(){const o={st:st(),lit:$('lit').checked,bench:$('bench').checked,rose:$('rose').checked};IDS.forEach(i=>o[i]=$(i).value);return o}
-try{const o=JSON.parse(localStorage.getItem('saltBath')||'null');if(o){IDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});$('lit').checked=o.lit;$('bench').checked=o.bench;if(o.rose!=null)$('rose').checked=o.rose;const x=document.querySelector(`input[name=st][value="${o.st}"]`);if(x)x.checked=true}}catch(e){}
+function shareURL(){const o=save(),q=new URLSearchParams();Object.entries(o).forEach(([k,v])=>{if(k!=='dest'||v)q.set(k,typeof v==='boolean'?(v?1:0):v)});return location.origin+location.pathname+'?'+q.toString()}
+let fromURL=null;try{const q=new URLSearchParams(location.search);if(q.has('st')){fromURL={};q.forEach((v,k)=>fromURL[k]=['lit','bench','rose'].includes(k)?v==='1':v)}}catch(e){}
+try{const o=fromURL||JSON.parse(localStorage.getItem('saltBath')||'null');if(o){IDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});$('lit').checked=o.lit;$('bench').checked=o.bench;if(o.rose!=null)$('rose').checked=o.rose;const x=document.querySelector(`input[name=st][value="${o.st}"]`);if(x)x.checked=true}}catch(e){}
 document.querySelectorAll('input[name=st]').forEach(x=>x.addEventListener('change',()=>{const p=STY[x.value];$('brick').value=p.brick;$('col').value=p.col;render()}));
 $('f').addEventListener('input',render);$('dest').addEventListener('input',render);
 $('rl').addEventListener('click',()=>{yaw-=15;render()});$('rr').addEventListener('click',()=>{yaw+=15;render()});
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('spec').textContent);$('cp').textContent='Copied'}catch(e){$('cp').textContent='Select the text below'}setTimeout(()=>$('cp').textContent='Copy spec',2000)});
+$('sh').addEventListener('click',async()=>{const u=shareURL();try{await navigator.clipboard.writeText(u);$('sh').textContent='Link copied'}catch(e){prompt('Copy this link',u)}setTimeout(()=>$('sh').textContent='Copy share link',2000)});
+$('pr').addEventListener('click',()=>window.print());
 render();
 }
 </script>
