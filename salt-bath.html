@@ -24,7 +24,7 @@ header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line)
 nav{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}nav a{text-decoration:none;color:var(--ink)}nav a:hover{color:var(--g)}
 </style>
 <div class="top"><div class="wrap"><span>Himalayan salt from Pakistan · bricks, tiles &amp; bath salt for spas, hotels and builders</span><span><a href="https://wa.me/13137291534">WhatsApp +1 313-729-1534</a> · <a href="mailto:agents@getservices.ai">agents@getservices.ai</a></span></div></div>
-<header><div class="wrap"><a class="logo" href="/">AuthenticPak <span>Global</span></a><nav><a href="/#home-kitchen">Tiles &amp; Bricks</a><a href="/#health-wellness">Bath Salt</a><a href="/blog/himalayan-pink-salt-bath-benefits.html">Salt bath guide</a><a href="#plan">Your plan</a><a href="#quote">Get a quote</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="/">AuthenticPak <span>Global</span></a><nav><a href="/#home-kitchen">Tiles &amp; Bricks</a><a href="/#health-wellness">Bath Salt</a><a href="/blog/himalayan-pink-salt-bath-benefits.html">Salt bath guide</a><a href="#plan">Your plan</a><a href="#rose-soak">Rose soak</a><a href="#quote">Get a quote</a></nav></div></header>
 
 <style>
 .stage{background:var(--deep);color:#fbeee8}
@@ -115,6 +115,10 @@ nav{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}nav a{text-decoration:no
 <label class="f">Salt in the water<select id="conc"><option value="0.5">Light soak · 0.5%</option><option value="1" selected>Classic soak · 1%</option><option value="2">Strong soak · 2%</option><option value="3">Brine soak · 3%</option></select></label>
 <p class="help">Percent of salt by water weight. Sea water is about 3.5%. A strength guide, not medical advice — ask your spa designer and pool equipment maker what their pumps and heaters allow.</p>
 </fieldset>
+<fieldset style="margin:14px 0 0"><legend>5. Rose &amp; salt soak</legend>
+<label class="chk"><input type="checkbox" id="rose" checked>Add rose petals &amp; rose water from Flower of Heaven</label>
+<p class="help">Sun-dried red rose petals and rose water from our own Phool BiBi Rose Garden in Kharian, sold by <a href="https://flowerofheaven.store/#dried-roses">Flower of Heaven</a>. Quantities are a suggested amount per fill.</p>
+</fieldset>
 </form>
 </div></section>
 
@@ -149,6 +153,22 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .quote .btn{background:#fff;color:var(--g2)}.quote .btn.alt{background:transparent;color:#fff;border-color:#fff}
 footer{padding:20px 0;font-size:14px;color:var(--mut)}
 </style>
+<style>
+.rose{background:#fbe9ea;padding:36px 0}.rose .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center}
+@media(max-width:800px){.rose .wrap{grid-template-columns:minmax(0,1fr)}}
+.rose .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rose .pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#fff}
+.rose ol{padding-left:1.2em;margin:.4em 0 1em}.rose h2{color:#7a1f2b}
+</style>
+<section class="rose" id="rose-soak"><div class="wrap">
+<div class="pics"><img loading="lazy" src="https://images.unsplash.com/photo-1571572675593-ecbc45a12628?w=640&amp;h=480&amp;q=75&amp;auto=format&amp;fit=crop" alt="Dried red rose petals"><img loading="lazy" src="https://authenticpak-global.pages.dev/img/Bath-Salt/2.png" alt="Coarse Himalayan pink bath salt"></div>
+<div><h2>The Rose &amp; Salt Soak</h2>
+<p>Two farms, one ritual: Himalayan pink salt from the Khewra mine and red roses from our family rose garden in Kharian, Punjab. Salt goes into the water, petals float on top, and a splash of rose water scents the room.</p>
+<ol><li>Dissolve the bath salt in the hot water first.</li><li>Add rose water, then scatter the petals — in a mesh bag if the pool has a pump or filter.</li><li>Soak 15–20 minutes, then rinse with fresh water.</li></ol>
+<p><a class="btn" href="https://flowerofheaven.store/#dried-roses">Shop rose petals &amp; rose water</a> <a class="btn alt" href="/blog/himalayan-pink-salt-bath-benefits.html">Salt bath guide</a></p>
+<p class="help">Rose products are sold and shipped in the US by Flower of Heaven (imported by Get Services LLC, Boston). Skip petals and rose water if you are sensitive to fragrance or flowers.</p>
+<p class="help" id="roseq"></p></div>
+</div></section>
+
 <section class="quote" id="quote"><div class="wrap">
 <h2>Send this design for a quote</h2>
 <p style="max-width:65ch">Builders, spas, hotels and architects: we reply with a price that includes export packing and shipping to your port or site. Salt is mined at Khewra, Pakistan and made by our partner Pak Karwan International.</p>
@@ -206,8 +226,9 @@ function calc(){
  const gal=PL*PW*PD*7.48, waterKg=gal*3.785;
  const salt=waterKg*(+$('conc').value)/100;
  const bags=Math.ceil(salt/25);
- const total=bKg+mKg+bags*25;
- const r={L,W,H,PL,PW,PD,walls,cov,waste,b,wallArea,benchArea,bricks,bKg,medals,mKg,gal,salt,bags,total,pallets:Math.max(1,Math.ceil(total/1000))};
+ const rose=$('rose').checked&&gal>0,petals=rose?Math.ceil(gal*0.4/50)*50:0,rw=rose?Math.ceil(gal*2/250)*250:0;
+ const total=bKg+mKg+bags*25+petals/1000+rw/1000;
+ const r={L,W,H,PL,PW,PD,walls,cov,waste,b,wallArea,benchArea,bricks,bKg,medals,mKg,gal,salt,bags,petals,rw,total,pallets:Math.max(1,Math.ceil(total/1000))};
  return r;
 }
 
@@ -267,6 +288,8 @@ function render(){
  ];
  if(r.medals)rows.push([ROUND[0],'Greek medallion band on the feature wall',fmt(r.medals)+' pcs',r.mKg]);
  if(r.bags)rows.push([BATH[0],`${fmt(r.salt)} kg for ${fmt(r.gal)} gal at ${$('conc').value}% — first fill`,fmt(r.bags)+' × 25 kg bags',r.bags*25]);
+ if(r.petals){rows.push(['Dried red rose petals · Flower of Heaven',`Scattered on the water, about 0.4 g per gallon per fill`,fmt(r.petals)+' g',r.petals/1000]);rows.push(['Rose water · Flower of Heaven',`Added to the soak, about 2 ml per gallon per fill`,fmt(r.rw/1000,2)+' L',r.rw/1000])}
+ $('roseq').textContent=r.petals?`For your ${fmt(r.gal)} gal pool: about ${fmt(r.petals)} g of petals and ${fmt(r.rw/1000,2)} L of rose water per fill, plus ${fmt(r.salt)} kg of bath salt.`:'Add a soak pool above to see rose quantities.';
  const mx=Math.max(...rows.map(x=>x[3]),1);
  $('bom').innerHTML=rows.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}<div class="bar"><i style="width:${x[3]/mx*100}%"></i></div></td><td class="n">${x[2]}</td><td class="n">${fmt(x[3])} kg</td></tr>`).join('')+
   `<tr><td><b>Shipment</b></td><td>Export packed on pallets, about 1,000 kg each</td><td class="n">${fmt(r.pallets)} pallet${r.pallets>1?'s':''}</td><td class="n">${fmt(r.total)} kg</td></tr>`;
@@ -278,15 +301,15 @@ Soak pool: ${r.PL?`${r.PL} × ${r.PW} ft, ${r.PD} ft deep (${fmt(r.gal)} gal)`:'
 Salt walls: ${r.walls} wall(s), ${Math.round(r.cov*100)}% height, colour ${$('col').value}${$('lit').checked?', backlit feature wall':''}${$('bench').checked?', salt bench':''}
 ${rows.map(x=>`- ${x[0]}: ${x[2]} (~${fmt(x[3])} kg)`).join('\n')}
 Estimated total: ${fmt(r.total)} kg, ${r.pallets} pallet(s)
-Ship to: ${dest}`;
+${r.petals?'Rose soak (Flower of Heaven): '+fmt(r.petals)+' g petals, '+fmt(r.rw/1000,2)+' L rose water per fill\n':''}Ship to: ${dest}`;
  $('spec').textContent=spec;
  $('wa').href='https://wa.me/13137291534?text='+encodeURIComponent(spec);
  $('em').href='mailto:agents@getservices.ai?subject='+encodeURIComponent('Salt soak room quote — '+STY[s].label)+'&body='+encodeURIComponent(spec);
  try{localStorage.setItem('saltBath',JSON.stringify(save()))}catch(e){}
 }
 const IDS=['L','W','H','PL','PW','PD','walls','cov','col','brick','waste','conc','dest'];
-function save(){const o={st:st(),lit:$('lit').checked,bench:$('bench').checked};IDS.forEach(i=>o[i]=$(i).value);return o}
-try{const o=JSON.parse(localStorage.getItem('saltBath')||'null');if(o){IDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});$('lit').checked=o.lit;$('bench').checked=o.bench;const x=document.querySelector(`input[name=st][value="${o.st}"]`);if(x)x.checked=true}}catch(e){}
+function save(){const o={st:st(),lit:$('lit').checked,bench:$('bench').checked,rose:$('rose').checked};IDS.forEach(i=>o[i]=$(i).value);return o}
+try{const o=JSON.parse(localStorage.getItem('saltBath')||'null');if(o){IDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});$('lit').checked=o.lit;$('bench').checked=o.bench;if(o.rose!=null)$('rose').checked=o.rose;const x=document.querySelector(`input[name=st][value="${o.st}"]`);if(x)x.checked=true}}catch(e){}
 document.querySelectorAll('input[name=st]').forEach(x=>x.addEventListener('change',()=>{const p=STY[x.value];$('brick').value=p.brick;$('col').value=p.col;render()}));
 $('f').addEventListener('input',render);$('dest').addEventListener('input',render);
 $('rl').addEventListener('click',()=>{yaw-=15;render()});$('rr').addEventListener('click',()=>{yaw+=15;render()});
