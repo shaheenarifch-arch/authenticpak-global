@@ -127,7 +127,7 @@ nav{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}nav a{text-decoration:no
 .plan{padding:36px 0}.plan .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 22px}
 @media(max-width:700px){.plan .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{border-top:4px solid var(--g);padding-top:8px}.kpi b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.1}.kpi span{color:var(--mut);font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13.5px;color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13.5px;color:var(--mut);font-weight:600}th.n{text-align:right}td.n{text-align:right;white-space:nowrap}
 .bar{height:10px;background:#f0e2dc;border-radius:5px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--salt)}
 .note{background:var(--pink);border-radius:14px;padding:16px 18px;margin-top:22px}
 .note h3{font-size:18px}.note ul{margin:.3em 0 0;padding-left:1.2em}
@@ -182,9 +182,9 @@ footer{padding:20px 0;font-size:14px;color:var(--mut)}
 </style>
 <section class="cost" id="cost"><div class="wrap">
 <h2 id="costh">Building cost estimate</h2>
-<p class="help">Blocks needed and what the room costs to build. Prices are editable planning estimates in US dollars, based on US market prices for Himalayan salt bricks (Dec 2026). Your actual AuthenticPak price comes with the quote and is usually lower for container and pallet orders.</p>
+<p class="help">Blocks needed and what the room costs to build. <b>US price</b> is what these products typically sell for in the USA (Dec 2026). <b>Bulk orders get 20% off</b> US prices on salt bricks, bath salt and rose products; labour, lighting and freight are your local costs. These are planning estimates — your confirmed price comes with the quote.</p>
 <div class="tot" id="tot"></div>
-<table class="stack"><thead><tr><th>Line</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Cost</th></tr></thead><tbody id="cbody"></tbody></table>
+<table class="stack"><thead><tr><th>Line</th><th class="n">Qty</th><th class="n">US price</th><th class="n">Bulk price −20%</th><th class="n">Cost</th></tr></thead><tbody id="cbody"></tbody></table>
 <details><summary>Change build rates (labour, lighting, freight)</summary>
 <table class="stack"><thead><tr><th>Rate</th><th>What it covers</th><th class="n">USD</th></tr></thead><tbody id="rates"></tbody></table>
 <p class="help">Use your local installer's rates. Labour and backer board are per square foot of salt surface. LED is per square foot of backlit wall. Freight is per kg from Pakistan to a US port, then to your site.</p>
@@ -217,7 +217,8 @@ const B=[
 ];
 // Reference unit prices (USD) for planning. Shaheen: replace with AuthenticPak list prices when ready.
 const PRICE={'2x8x8':18,'2x8x12':27,'1.5x8x8':15,'2x4x8':9,'nf2x4x8':10,'1x4x8':8.5,'1x4x12':12,'nf1x4x8':9.5,round:14,bathBag:60,petals100g:12,roseL:15};
-const RATE=[['labour','Installation labour, per sq ft',25],['backer','Sealed backer board + salt adhesive, per sq ft',6],['led','LED backlighting, per sq ft of backlit wall',18],['freight','Freight Pakistan to site, per kg',0.9],['dehum','Dehumidifier / humidity control (one unit)',900]];
+const BULK=0.20; // bulk orders: 20% off US prices on salt and rose products
+const RATE=[['labour','Installation labour, per sq ft',25,'Labour'],['backer','Sealed backer board + salt adhesive, per sq ft',6,'Backer board'],['led','LED backlighting, per sq ft of backlit wall',18,'LED lighting'],['freight','Freight Pakistan to site, per kg',0.9,'Freight'],['dehum','Dehumidifier / humidity control (one unit)',900,'Humidity control']];
 const RV={};RATE.forEach(r=>RV[r[0]]=r[2]);
 const ROUND=['Tile round 1×8×8″','Tiles-&-Bricks/4.png'];
 const BATH=['Bath salt, coarse','Bath-Salt/2.png'];
@@ -328,7 +329,7 @@ Soak pool: ${r.PL?`${r.PL} × ${r.PW} ft, ${r.PD} ft deep (${fmt(r.gal)} gal)`:'
 Salt walls: ${r.walls} wall(s), ${Math.round(r.cov*100)}% height, colour ${$('col').value}${$('lit').checked?', backlit feature wall':''}${$('bench').checked?', salt bench':''}
 ${rows.map(x=>`- ${x[0]}: ${x[2]} (~${fmt(x[3])} kg)`).join('\n')}
 Estimated total: ${fmt(r.total)} kg, ${r.pallets} pallet(s)
-${r.petals?'Rose soak (Flower of Heaven): '+fmt(r.petals)+' g petals, '+fmt(r.rw/1000,2)+' L rose water per fill\n':''}Planning estimate on the page: ${fmt(r.bricks)} blocks, build cost about $${fmt(cst.tot)} (please send your price)
+${r.petals?'Rose soak (Flower of Heaven): '+fmt(r.petals)+' g petals, '+fmt(r.rw/1000,2)+' L rose water per fill\n':''}Planning estimate on the page: ${fmt(r.bricks)} blocks; products $${fmt(cst.usMat)} at US prices, $${fmt(cst.mat)} at 20% bulk discount; total build about $${fmt(cst.tot)}
 Ship to: ${dest}`;
  $('spec').textContent=spec;
  $('wa').href='https://wa.me/13137291534?text='+encodeURIComponent(spec);
@@ -343,23 +344,26 @@ function cost(r){
  if(r.medals)L.push([ROUND[0],r.medals,PRICE.round]);
  if(r.bags)L.push([BATH[0]+', 25 kg bag',r.bags,PRICE.bathBag]);
  if(r.petals){L.push(['Rose petals, 100 g (Flower of Heaven)',r.petals/100,PRICE.petals100g]);L.push(['Rose water, 1 L (Flower of Heaven)',r.rw/1000,PRICE.roseL])}
- const mat=L.reduce((a,x)=>a+x[1]*x[2],0);
+ L.forEach(x=>x[3]=1); // product lines get the bulk discount
+ const usMat=L.reduce((a,x)=>a+x[1]*x[2],0),mat=usMat*(1-BULK);
  L.push(['Backer board + adhesive (sq ft)',Math.round(area),RV.backer]);
  if(lit)L.push(['LED backlighting (sq ft)',Math.round(lit),RV.led]);
  L.push(['Installation labour (sq ft)',Math.round(area),RV.labour]);
  L.push(['Humidity control',1,RV.dehum]);
  L.push(['Freight to site (kg)',Math.round(r.total),RV.freight]);
- const tot=L.reduce((a,x)=>a+x[1]*x[2],0);
- return {L,mat,tot,area};
+ const unit=x=>x[3]?x[2]*(1-BULK):x[2];
+ const tot=L.reduce((a,x)=>a+x[1]*unit(x),0);
+ return {L,mat,usMat,save:usMat-mat,tot,area,unit};
 }
 function drawCost(r){
  const c=cost(r),$$=n=>'$'+fmt(n);
  $('costh').textContent=`Building cost: about ${$$(Math.round(c.tot/100)*100)} for ${fmt(r.bricks)} blocks`;
- $('tot').innerHTML=[[fmt(r.bricks),r.b[0]+' blocks'],[$$(c.mat),'salt, rose & bath products'],[$$(c.tot/c.area),'per sq ft of salt wall, all-in'],[$$(c.tot),'estimated total build']].map((x,i)=>`<div class="${i===3?'big':''}"><b>${x[0]}</b><span>${esc(x[1])}</span></div>`).join('');
- $('cbody').innerHTML=c.L.map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${fmt(x[1],x[1]%1?1:0)}</td><td class="n">$${fmt(x[2],x[2]%1?2:0)}</td><td class="n"><b>${$$(x[1]*x[2])}</b></td></tr>`).join('')+`<tr><td><b>Total estimate</b></td><td></td><td></td><td class="n"><b>${$$(c.tot)}</b></td></tr>`;
+ $('tot').innerHTML=[[fmt(r.bricks),r.b[0]+' blocks'],[$$(c.usMat),'products at US prices'],[$$(c.mat),'products at bulk price — you save '+$$(c.save)],[$$(c.tot),'estimated total build ('+$$(c.tot/c.area)+'/sq ft)']].map((x,i)=>`<div class="${i===3?'big':''}"><b>${x[0]}</b><span>${esc(x[1])}</span></div>`).join('');
+ const m=n=>'$'+fmt(n,n%1?2:0);
+ $('cbody').innerHTML=c.L.map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${fmt(x[1],x[1]%1?1:0)}</td><td class="n">${m(x[2])}</td><td class="n">${x[3]?'<b>'+m(c.unit(x))+'</b>':'—'}</td><td class="n"><b>${$$(x[1]*c.unit(x))}</b></td></tr>`).join('')+`<tr><td colspan="4">Bulk discount already included above — you save</td><td class="n"><b>${$$(c.save)}</b></td></tr><tr><td><b>Total estimate</b></td><td></td><td></td><td></td><td class="n"><b>${$$(c.tot)}</b></td></tr>`;
  return c;
 }
-$('rates').innerHTML=RATE.map(r=>`<tr><td><b>${esc(r[0][0].toUpperCase()+r[0].slice(1))}</b></td><td>${esc(r[1])}</td><td class="n"><input type="number" min="0" step="0.1" id="rate-${r[0]}" value="${r[2]}" aria-label="${esc(r[1])}"></td></tr>`).join('');
+$('rates').innerHTML=RATE.map(r=>`<tr><td><b>${esc(r[3])}</b></td><td>${esc(r[1])}</td><td class="n"><input type="number" min="0" step="0.1" id="rate-${r[0]}" value="${r[2]}" aria-label="${esc(r[1])}"></td></tr>`).join('');
 RATE.forEach(r=>$('rate-'+r[0]).addEventListener('input',e=>{RV[r[0]]=Math.max(0,parseFloat(e.target.value)||0);render()}));
 const IDS=['L','W','H','PL','PW','PD','walls','cov','col','brick','waste','conc','dest'];
 function save(){const o={st:st(),lit:$('lit').checked,bench:$('bench').checked,rose:$('rose').checked};IDS.forEach(i=>o[i]=$(i).value);return o}
