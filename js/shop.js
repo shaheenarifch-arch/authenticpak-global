@@ -17,7 +17,7 @@ export const SHIPS_TO = ['US']; // country codes the checkout accepts
 export const MAX_QTY = 20; // per line
 export const DEFAULT_KG = 0.5; // used when a product has no weight listed
 
-const PACKS = { '1 lb': 0.454, '5 lb': 2.268, '25 kg': 25 };
+const PACKS = { '1 lb': 0.454, '2.2 lb': 0.998, '5 lb': 2.268, '25 kg': 25 };
 
 const money = (s) => {
   const m = /^\$(\d+(?:\.\d{1,2})?)$/.exec(String(s).trim());
@@ -28,6 +28,7 @@ const money = (s) => {
 export function buildCatalog(groups) {
   const cat = {};
   for (const g of groups) {
+    if (g.hidden) continue; // not on sale until it has real photos
     const pi = g.specHead.indexOf('US price (USD)');
     g.specRows.forEach((r, ri) => {
       const price = pi >= 0 ? r[pi] : '';

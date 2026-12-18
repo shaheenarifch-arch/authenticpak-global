@@ -30,3 +30,9 @@ Help: [Cloudflare Pages secrets](https://developers.cloudflare.com/pages/functio
 
 ### Delivery dates (later)
 Delivery dates are not shown yet. With a DHL Express account, the MyDHL API can give a rate and an estimated delivery date: [DHL Express API](https://developer.dhl.com/api-reference/dhl-express-mydhl-api).
+
+## Shower & Spa Salt (hidden until photos arrive)
+The `shower-spa-salt` group in `product.html` has `"hidden": true` because it has no real product photos yet. To launch it: put real photo URLs in each item's `img`, remove `"hidden": true`, add its cards to `index.html` and its addresses to `sitemap.xml`.
+
+## Carousels
+Category grids with more than 6 products turn into two-row carousels with left/right arrows (script at the end of `index.html`). Without JavaScript they stay a normal grid. Help: [CSS scroll snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap)
