@@ -1,0 +1,10 @@
+# authenticpak-mailer Worker — emails quote requests to agents@getservices.ai.
+# Help: https://developers.cloudflare.com/email-routing/email-workers/send-email-workers/
+name = "authenticpak-mailer"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false   # no public URL: only the Pages site can call it, through its service binding
+
+[[send_email]]
+name = "SEB"
+destination_address = "agents@getservices.ai"
