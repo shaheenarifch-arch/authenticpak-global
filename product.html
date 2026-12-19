@@ -48,6 +48,7 @@ table.spec{width:100%;border-collapse:collapse;font-size:14px}table.spec th,tabl
 .tablewrap{overflow-x:auto;margin-bottom:26px}
 .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:34px}
 @media(max-width:760px){.pd{grid-template-columns:1fr}.pd h1{font-size:25px}}.price{font-weight:700;color:var(--g2);margin:4px 0 6px}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}button.btn.alt{border:1px solid var(--g)}button.btn:disabled{opacity:.55;cursor:not-allowed}.buycell{white-space:nowrap}.buycell .btn{margin:2px 0}#buymain{margin-top:14px}.muted{color:var(--mut)}
 </style><style id="chrome">
 header .wrap{flex-wrap:nowrap}
 header nav{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;font-size:14px;flex:1 1 auto;justify-content:flex-end}
@@ -101,4 +102,4 @@ if(rel.length)h+='<h2 style="margin-top:30px">'+(g.grouped?'Other salts':'More '
 el.innerHTML=h;
 function pick(i){var x=g.items[i];document.getElementById('mi').src=x.img;document.querySelectorAll('.thumbs button,.grades button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-i')==String(i))});document.getElementById('qt').href=body(g.title+' — '+x.name)}
 document.querySelectorAll('.thumbs button,.grades button').forEach(function(b){b.addEventListener('click',function(){pick(+b.getAttribute('data-i'))})});
-})();</script></body></html>
+})();</script><script type="module" src="/js/product-buy.js"></script></body></html>
