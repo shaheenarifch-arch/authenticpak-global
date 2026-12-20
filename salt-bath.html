@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Salt Bath Designer — Roman &amp; Greek Himalayan Salt Soak Rooms | AuthenticPak Global</title>
-<meta name="description" content="Design a Roman thermae or Greek loutron style hot-soak room lined with Himalayan pink salt bricks. Live 3D preview, brick and bath-salt quantities, weights and pallets, then request a quote for builders, spas and hotels.">
+<title>Salt Bath Designer — Roman &amp; Greek Himalayan Salt Soak Rooms</title>
+<meta name="description" content="Design a Roman thermae or Greek loutron style hot-soak room lined with Himalayan pink salt bricks.">
 <link rel="canonical" href="https://global.authenticpakusa.com/salt-bath">
+<script>/* ?embed=1: show only the live 3D room (used on the home page) */if(/[?&]embed=1\b/.test(location.search))document.documentElement.classList.add("embed")</script>
+<style>html.embed body>*:not(.stage),html.embed .stage .intro,html.embed .ctrl,html.embed .under,html.embed #inside,html.embed #snd{display:none!important}html.embed,html.embed body{margin:0;overflow:hidden;background:#160b08}html.embed .view{position:fixed!important;inset:0;height:auto!important;min-height:0!important;aspect-ratio:auto!important;border-radius:0!important}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Salt Bath Designer","url":"https://global.authenticpakusa.com/salt-bath","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Design a Roman or Greek style Himalayan salt soak room in 3D and calculate salt bricks, bath salt, rose petals and rose water for a quote.","provider":{"@type":"Organization","name":"AuthenticPak Global","url":"https://global.authenticpakusa.com/","email":"agents@getservices.ai","telephone":"+1-313-729-1534"}},{"@type":"HowTo","name":"How to prepare a Rose & Salt Soak","step":[{"@type":"HowToStep","text":"Dissolve Himalayan pink bath salt in the hot water first."},{"@type":"HowToStep","text":"Add rose water, then scatter dried rose petals, in a mesh bag if the pool has a pump or filter."},{"@type":"HowToStep","text":"Soak 15 to 20 minutes, then rinse with fresh water."}],"supply":[{"@type":"HowToSupply","name":"Himalayan pink bath salt"},{"@type":"HowToSupply","name":"Dried red rose petals"},{"@type":"HowToSupply","name":"Rose water"}]}]}</script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#2a1712">
@@ -85,6 +87,9 @@ nav{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}nav a{text-decoration:no
 .arch{position:absolute;bottom:0;border-radius:999px 999px 0 0;background:radial-gradient(ellipse at 50% 70%,rgba(255,170,90,.75),rgba(80,30,15,.9));box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
 .col{position:absolute;bottom:0;background:linear-gradient(90deg,#d8d2cb,#fbf8f4 45%,#bfb8b1);border-radius:4px}
 .steam{position:absolute;left:30%;right:30%;bottom:22%;height:40%;background:radial-gradient(ellipse,rgba(255,255,255,.18),transparent 70%);filter:blur(10px);animation:rise 7s ease-in-out infinite;pointer-events:none}
+.glassw{position:absolute;background:linear-gradient(115deg,rgba(190,225,235,.10) 0 38%,rgba(255,255,255,.30) 42%,rgba(190,225,235,.08) 47% 70%,rgba(255,255,255,.18) 73%,rgba(190,225,235,.10) 76%);border:3px solid rgba(200,205,210,.85);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);pointer-events:none;overflow:hidden}.glassw .door{position:absolute;bottom:0;height:85%;border:2px solid rgba(210,215,220,.9);border-bottom:0}.glassw .door::after{content:"";position:absolute;right:8%;top:45%;width:4px;height:18%;background:#d8dcdf;border-radius:2px}
+.steamwrap{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none}.steamer{position:absolute;aspect-ratio:3/4;background:linear-gradient(90deg,#9aa1a5,#e3e7e9 45%,#a7aeb2);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.4)}.steamer::before{content:"";position:absolute;left:30%;top:18%;width:40%;height:22%;border-radius:2px;background:#2b3338;box-shadow:inset 0 0 0 1px #5d686e}.steamer::after{content:"";position:absolute;left:44%;top:55%;width:12%;aspect-ratio:1;border-radius:50%;background:#7fd3ff;box-shadow:0 0 6px #7fd3ff}
+.puff{position:absolute;bottom:22%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);filter:blur(3px);animation:puff 4s ease-out infinite;animation-delay:var(--dl,0s);pointer-events:none}@keyframes puff{0%{transform:translateY(0) scale(.5);opacity:0}25%{opacity:.85}100%{transform:translateY(-260%) scale(2.2);opacity:0}}
 @keyframes rise{0%{transform:translateY(20px);opacity:.2}50%{opacity:.7}100%{transform:translateY(-40px);opacity:0}}
 .orbit{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
 .orbit button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.45);color:#fff;font-size:18px;cursor:pointer}
@@ -176,6 +181,8 @@ body:has(#rose:not(:checked)) .soakband{display:none}
 <div class="grid2" style="margin-top:6px">
 <label class="chk"><input type="checkbox" id="lit" checked>Backlit wall</label>
 <label class="chk"><input type="checkbox" id="bench" checked>Salt bench</label>
+<label class="chk"><input type="checkbox" id="glass" checked>Glass front wall &amp; door</label>
+<label class="chk"><input type="checkbox" id="steamer" checked>Steam generator inside</label>
 <label class="f">Waste allowance<select id="waste"><option value="0.05">5%</option><option value="0.1" selected>10%</option><option value="0.15">15% (natural face)</option></select></label>
 </div>
 <p class="help">Backlit walls need translucent bricks 2″ or thinner with LED strips behind. The bench is a 2 ft deep dry seat faced in salt along one wall. Sizes come from our <a href="/#home-kitchen">Tiles &amp; Bricks range</a> (34 sizes on request). A carved name is a custom piece — we confirm it with your quote.</p>
@@ -324,8 +331,8 @@ footer{padding:20px 0;font-size:14px;color:var(--mut)}
 <pre id="spec" hidden></pre>
 </div></section>
 <style>.faq{padding:36px 0}.faq details{border-bottom:1px solid var(--line);padding:6px 0}.faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.faq p{margin:.2em 0 .8em;max-width:75ch}
-#bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;display:flex;gap:12px;align-items:center;background:var(--deep);color:#fff;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:15px;max-width:calc(100% - 20px)}
-#bar a{background:#fff;color:var(--deep);border-radius:999px;padding:10px 16px;font-weight:700;text-decoration:none;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+#bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;display:flex;gap:12px;align-items:center;background:var(--deep);color:#fff;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:15px;width:max-content;max-width:calc(100% - 20px)}
+#bar a{flex:none;background:#fff;color:var(--deep);border-radius:999px;padding:10px 16px;font-weight:700;text-decoration:none;white-space:nowrap;min-height:44px;display:flex;align-items:center}
 body{padding-bottom:80px}@media print{#bar{display:none}}
 </style>
 <section class="faq" id="faq"><div class="wrap">
@@ -445,6 +452,9 @@ function draw(r){
  room.appendChild(face(L,H,`translate(-50%,-100%) translateZ(${-W/2*S}px)`,salt(r.walls>=1,true),deco));
  room.appendChild(face(W,H,`translate(-50%,-100%) translateX(${-L/2*S}px) rotateY(90deg)`,salt(r.walls>=2,false)));
  room.appendChild(face(W,H,`translate(-50%,-100%) translateX(${L/2*S}px) rotateY(-90deg)`,salt(r.walls>=3,false)));
+ // steam generator: on the inside of the left wall only (hidden from outside)
+ if($('steamer').checked){const sw=el('steamwrap',`width:${2*S}px;height:${Math.min(H,6)*S}px;transform:translate(-50%,-100%) translateX(${-(L/2-0.12)*S}px) translateZ(${W/4*S}px) rotateY(90deg)`);
+  sw.appendChild(el('steamer','left:20%;width:60%;bottom:20%'));[0,1.3,2.6].forEach((d,i)=>sw.appendChild(el('puff',`left:${15+i*12}%;width:45%;bottom:45%;--dl:${d}s`)));room.appendChild(sw)}
  // floor
  const fl=el('face floor',`width:${L*S}px;height:${W*S}px;transform:translate(-50%,-50%) rotateX(90deg)`);
  if(r.PL){const pl=el('pool'+($('rose').checked?' rose':''),`left:${(L-r.PL)/2*S}px;top:${(W-r.PW)/2*S+W*S*.08}px;width:${r.PL*S}px;height:${r.PW*S}px`);
@@ -454,6 +464,7 @@ function draw(r){
  room.appendChild(fl);
  if($('bench').checked&&r.walls>=1){const bl=Math.min(L,10);
   room.appendChild(face(bl,1.5,`translate(-50%,-100%) translateZ(${(-W/2+2)*S}px)`,{b:r.b,col,cov:1,lit:false}));}
+ if($('glass').checked&&!inside){const g=el('glassw',`width:${L*S}px;height:${H*S}px;transform:translate(-50%,-100%) translateZ(${W/2*S}px)`);g.appendChild(el('door',`left:${50-Math.min(15,300/L)}%;width:${Math.min(30,600/L)}%`));room.appendChild(g)}
  $('tag').textContent=`${STY[s].label} · ${fmt(L,1)} × ${fmt(W,1)} ft`;
 }
 
@@ -480,6 +491,7 @@ function render(){
  const wt=x=>/( g| L)$/.test(x[2])?'':`, about ${fmt(x[3])} kg`;
  const pool=r.PL?`${r.PL} × ${r.PW} ft, ${r.PD} ft deep (${fmt(r.gal)} gal)`:'None (dry salt room)';
  const walls=`${r.walls} wall${r.walls>1?'s':''}, ${Math.round(r.cov*100)}% height, ${$('col').value}${$('lit').checked?', backlit feature wall':''}${$('bench').checked?', salt bench':''}`;
+ const addons=[$('glass').checked&&'glass front wall and door',$('steamer').checked&&'steam generator'].filter(Boolean).join(', ');
  const usp='$'+fmt(Math.round(cst.usMat));
  const spec=`Hello AuthenticPak, I'd like a quote for a Himalayan salt soak room.
 ${who?`Name: ${who}\n`:''}${dest?`Ship to: ${dest}\n`:''}
@@ -487,7 +499,7 @@ Style: ${STY[s].label}
 Room: ${r.L} × ${r.W} ft, ${r.H} ft ceiling
 Soak pool: ${pool}
 Salt walls: ${walls}
-${eng?`Carved name on feature wall: ${eng}\n`:''}
+${addons?`Add-ons (please quote): ${addons}\n`:''}${eng?`Carved name on feature wall: ${eng}\n`:''}
 Materials:
 ${rows.map(x=>`- ${x[0].replace(' · ',' (')+(x[0].includes(' · ')?')':'')}: ${x[2]}${wt(x)}`).join('\n')}
 Shipment: about ${fmt(r.total)} kg on ${r.pallets} pallet${r.pallets>1?'s':''}
@@ -495,7 +507,7 @@ Shipment: about ${fmt(r.total)} kg on ${r.pallets} pallet${r.pallets>1?'s':''}
 Estimated US price: ${usp} for the products above (typical US prices; bulk orders get 20% off).`;
  $('qsum').innerHTML=`<h3>Your salt room</h3>
 <div class="qprice"><span>Estimated US price</span><b>${usp}</b><small>Salt and rose products at typical US prices (Dec 2026). Bulk orders get 20% off. Your confirmed price, with shipping, comes in the quote.</small></div>
-<dl class="qfacts"><div><dt>Style</dt><dd>${esc(STY[s].label)}</dd></div><div><dt>Room</dt><dd>${r.L} × ${r.W} ft, ${r.H} ft ceiling</dd></div><div><dt>Soak pool</dt><dd>${esc(pool)}</dd></div><div class="wide"><dt>Salt walls</dt><dd>${esc(walls)}</dd></div><div><dt>Shipment</dt><dd>${fmt(r.total)} kg · ${r.pallets} pallet${r.pallets>1?'s':''}</dd></div>${eng?`<div><dt>Carved name</dt><dd>${esc(eng)}</dd></div>`:''}</dl>
+<dl class="qfacts"><div><dt>Style</dt><dd>${esc(STY[s].label)}</dd></div><div><dt>Room</dt><dd>${r.L} × ${r.W} ft, ${r.H} ft ceiling</dd></div><div><dt>Soak pool</dt><dd>${esc(pool)}</dd></div><div class="wide"><dt>Salt walls</dt><dd>${esc(walls)}</dd></div>${addons?`<div class="wide"><dt>Add-ons</dt><dd>${esc(addons)} (priced in your quote)</dd></div>`:''}<div><dt>Shipment</dt><dd>${fmt(r.total)} kg · ${r.pallets} pallet${r.pallets>1?'s':''}</dd></div>${eng?`<div><dt>Carved name</dt><dd>${esc(eng)}</dd></div>`:''}</dl>
 <table class="qmat"><tbody>${rows.map(x=>`<tr><td>${esc(x[0])}<small>${esc(x[1])}</small></td><td class="n">${esc(x[2])}</td></tr>`).join('')}</tbody></table>`;
  $('spec').textContent=spec;
  $('wa').href='https://wa.me/13137291534?text='+encodeURIComponent(spec);
@@ -532,10 +544,10 @@ function drawCost(r){
 $('rates').innerHTML=RATE.map(r=>`<tr><td><b>${esc(r[3])}</b></td><td>${esc(r[1])}</td><td class="n"><input type="number" min="0" step="0.1" id="rate-${r[0]}" value="${r[2]}" aria-label="${esc(r[1])}"></td></tr>`).join('');
 RATE.forEach(r=>$('rate-'+r[0]).addEventListener('input',e=>{RV[r[0]]=Math.max(0,parseFloat(e.target.value)||0);render()}));
 const IDS=['mood','eng','L','W','H','PL','PW','PD','walls','cov','col','brick','waste','conc','dest'];
-function save(){const o={st:st(),lit:$('lit').checked,bench:$('bench').checked,rose:$('rose').checked};IDS.forEach(i=>o[i]=$(i).value);return o}
+function save(){const o={st:st(),lit:$('lit').checked,bench:$('bench').checked,rose:$('rose').checked,glass:$('glass').checked,steamer:$('steamer').checked};IDS.forEach(i=>o[i]=$(i).value);return o}
 function shareURL(){const o=save(),q=new URLSearchParams();Object.entries(o).forEach(([k,v])=>{if(k!=='dest'||v)q.set(k,typeof v==='boolean'?(v?1:0):v)});return location.origin+location.pathname+'?'+q.toString()}
-let fromURL=null;try{const q=new URLSearchParams(location.search);if(q.has('st')){fromURL={};q.forEach((v,k)=>fromURL[k]=['lit','bench','rose'].includes(k)?v==='1':v)}}catch(e){}
-try{const o=fromURL||JSON.parse(localStorage.getItem('saltBath')||'null');if(o){IDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});$('lit').checked=o.lit;$('bench').checked=o.bench;if(o.rose!=null)$('rose').checked=o.rose;const x=document.querySelector(`input[name=st][value="${o.st}"]`);if(x)x.checked=true}}catch(e){}
+let fromURL=null;try{const q=new URLSearchParams(location.search);if(q.has('st')){fromURL={};q.forEach((v,k)=>fromURL[k]=['lit','bench','rose','glass','steamer'].includes(k)?v==='1':v)}}catch(e){}
+try{const o=fromURL||JSON.parse(localStorage.getItem('saltBath')||'null');if(o){IDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});$('lit').checked=o.lit;$('bench').checked=o.bench;if(o.rose!=null)$('rose').checked=o.rose;if(o.glass!=null)$('glass').checked=o.glass;if(o.steamer!=null)$('steamer').checked=o.steamer;const x=document.querySelector(`input[name=st][value="${o.st}"]`);if(x)x.checked=true}}catch(e){}
 document.querySelectorAll('input[name=st]').forEach(x=>x.addEventListener('change',()=>{const p=STY[x.value];$('brick').value=p.brick;$('col').value=p.col;render()}));
 let rq=0;const queue=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;render()})};
 $('f').addEventListener('input',queue);addEventListener('resize',queue);

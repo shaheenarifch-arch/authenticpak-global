@@ -15,6 +15,7 @@ export function renderProduct(html, slug) {
   let group = null;
   let item = null;
   for (const g of JSON.parse(data[1])) {
+    if (g.hidden) continue; // listed but waiting for real photos
     if (g.slug === slug) group = g;
     for (const i of g.items) if (i.slug === slug) { group = g; item = i; }
   }
