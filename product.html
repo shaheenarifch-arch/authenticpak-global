@@ -91,7 +91,7 @@ var body=function(n){return 'sms:+13137291534?&body='+encodeURIComponent('Hello 
 var mail='mailto:agents@getservices.ai?subject='+encodeURIComponent('Quote request: '+name);
 var h='<p class="crumbs"><a href="/">Home</a> › <a href="/#'+g.section+'">'+e(g.sectionTitle||'Products')+'</a> › '+(it?e(g.title)+' › '+e(it.name):e(g.title))+'</p>';
 h+='<div class="pd"><div><img class="main-img" id="mi" src="'+e(cur.img)+'" alt="'+e(name)+'">';
-if(g.grouped)h+='<div class="thumbs">'+g.items.map(function(x,i){return '<button data-i="'+i+'" class="'+(i?'':'on')+'" aria-label="'+e(x.name)+'"><img src="'+e(x.img)+'" alt=""></button>'}).join('')+'</div>';
+if(g.grouped)h+='<div class="thumbs">'+g.items.map(function(x,i){return '<button data-i="'+i+'" class="'+(i?'':'on')+'" aria-label="'+e(x.name)+'"><img src="'+e(x.img)+'" alt="'+e(x.name)+'"></button>'}).join('')+'</div>';
 h+='</div><div><h1>'+e(it?it.name:g.title)+'</h1><p class="sub">'+e(it?g.title:g.sectionTitle||'')+'</p><p>'+e(g.desc||g.lead)+'</p>';var pr=it?it.price:g.price;if(pr)h+='<p class="price">'+e(pr)+'</p><p class="help">US retail price in US dollars for a small order, before shipping. Bulk, wholesale and container orders are quoted: text, call or email us below.</p>';
 if(g.grouped)h+='<p style="margin:14px 0 0;font-weight:600">Available grades</p><div class="grades">'+g.items.map(function(x,i){return '<button data-i="'+i+'" class="'+(i?'':'on')+'">'+e(x.name)+'</button>'}).join('')+'</div>';
 h+='<div class="actions"><a class="btn" id="qt" href="'+body(name)+'">Text us for a quote</a><a class="btn alt" href="tel:+13137291534">Call +1 313-729-1534</a><a class="btn alt" href="'+mail+'">Email us</a></div>';
