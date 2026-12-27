@@ -1,5 +1,5 @@
 // Runs on Cloudflare Pages for /product?p=<slug>.
-// Writes the product's title, description, canonical and main content into the
+// Writes the product's title, description, canonical, social tags and main content into the
 // HTML before it is sent, so search engines see it without running JavaScript.
 // Product data comes from the JSON block in product.html (nothing to keep in sync here).
 // Help: https://developers.cloudflare.com/pages/functions/
@@ -28,13 +28,24 @@ export function renderProduct(html, slug) {
   const canonical = `${SITE}/product?p=${encodeURIComponent(item && !group.grouped ? item.slug : group.slug)}`;
   const list = (title, rows) => `<h2>${title}</h2><ul>${rows.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`;
 
+  // Social share tags (Facebook, WhatsApp, X). Help: https://ogp.me/
+  const photo = (item && item.img) || (group.items.find((i) => i.img) || {}).img;
+  const image = photo ? new URL(photo, SITE).href : `${SITE}/img/share-authenticpak-global.jpg`;
+  const social = [
+    ['property', 'og:type', 'website'], ['property', 'og:url', canonical],
+    ['property', 'og:site_name', 'AuthenticPak Global'], ['property', 'og:title', name],
+    ['property', 'og:description', description], ['property', 'og:image', image],
+    ['name', 'twitter:card', 'summary'], ['name', 'twitter:title', name],
+    ['name', 'twitter:description', description], ['name', 'twitter:image', image],
+  ].map(([attr, key, value]) => `<meta ${attr}="${key}" content="${esc(value)}">`).join('');
+
   const main = `<h1>${esc(item ? item.name : group.title)}</h1>`
     + `<p class="sub">${esc(item ? group.title : group.sectionTitle || '')}</p>`
     + `<p>${esc(text)}</p>`
     + list('Uses', group.uses) + list('Benefits', group.benefits);
 
   return html
-    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(name)} | AuthenticPak Global</title><link rel="canonical" href="${esc(canonical)}">`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(name)} | AuthenticPak Global</title><link rel="canonical" href="${esc(canonical)}">${social}`)
     .replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(description)}">`)
     .replace('<p>Loading product…</p>', () => main);
 }
