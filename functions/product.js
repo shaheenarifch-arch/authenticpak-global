@@ -35,7 +35,7 @@ export function renderProduct(html, slug) {
     ['property', 'og:type', 'website'], ['property', 'og:url', canonical],
     ['property', 'og:site_name', 'AuthenticPak Global'], ['property', 'og:title', name],
     ['property', 'og:description', description], ['property', 'og:image', image],
-    ['name', 'twitter:card', 'summary'], ['name', 'twitter:title', name],
+    ['name', 'twitter:card', 'summary'], ['name', 'twitter:site', '@authenticpakusa'], ['name', 'twitter:title', name],
     ['name', 'twitter:description', description], ['name', 'twitter:image', image],
   ].map(([attr, key, value]) => `<meta ${attr}="${key}" content="${esc(value)}">`).join('');
 
