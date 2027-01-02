@@ -84,6 +84,9 @@ header nav a.navcta{background:var(--g);color:#fff;border-radius:999px;padding:8
 .glow .lamp{display:block;background:radial-gradient(circle at 50% 46%,#ffe3d3,#ffb48c 38%,#e06a35 62%,#7a2a10 82%);-webkit-mask-image:radial-gradient(circle at 50% 47%,#000 50%,transparent 70%);mask-image:radial-gradient(circle at 50% 47%,#000 50%,transparent 70%);transition:filter 1.1s ease,transform .5s}
 .glow .lamp img{mix-blend-mode:multiply}
 .js .glow .lamp{filter:brightness(.2) saturate(.6)}.js .glow .lit .lamp{filter:none}.glow .pcard:hover .lamp{transform:scale(1.05)}
+/* each lamp and candle holder glows under the cursor (mouse only, so taps on phones never leave one stuck on) */
+@media(hover:hover){.glow .pcard{position:relative;isolation:isolate}.glow .pcard::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;aspect-ratio:1/1;background:radial-gradient(circle at 50% 47%,rgba(255,170,95,.95) 40%,rgba(255,120,50,.55) 56%,transparent 67%);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.js .glow .lit .lamp{filter:brightness(.8)}.js .glow .pcard:hover .lamp,.js .glow .pcard:focus-visible .lamp{filter:brightness(1.12) saturate(1.3);transition-duration:.35s;transition-delay:0s!important}.glow .pcard:hover::before,.glow .pcard:focus-visible::before{opacity:1}}
 .glow .price{color:#ffc4ae}.glow .cb .go,.glow .cb .muted{color:#e9c5b7}
 /* Animals: two photos beside the salt licks */
 .herd{display:grid;grid-template-columns:1.5fr 1.5fr 1fr 1fr;gap:14px}.herd figure{margin:0;position:relative;border-radius:16px;overflow:hidden;min-height:300px}.herd figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.herd figcaption{position:absolute;left:12px;bottom:12px;background:var(--cream);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:600}@media(max-width:900px){.herd{grid-template-columns:1fr 1fr}.herd figure{min-height:0;aspect-ratio:4/3}}
@@ -126,8 +129,8 @@ footer.sf{background:var(--g2);color:#dfeae3;padding:44px 0 22px;font-size:15px;
 <p class="sub">Himalayan pink salt from Khewra, Pakistan: for your kitchen, your lamps, your bath and your walls. Order one piece or fill a container.</p>
 <div class="doors"><a class="door" href="#gifts"><b>Shop for home</b><span>Salt from $5.99, lamps from $19.99</span><i>Come in</i></a><a class="door b" href="#packaging"><b>Buy in bulk</b><span>Bags, pallets, containers, your own label</span><i>To the loading dock</i></a></div>
 </div>
-<!-- Silent loop cut from media/authenticpak-salt.mp4. To swap it, replace media/mine-entrance.mp4, mine-entrance.jpg and mine-glow.jpg. Help: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video -->
-<div class="arch"><video muted loop playsinline preload="none" poster="/media/mine-entrance.jpg" aria-hidden="true" tabindex="-1" data-src="/media/mine-entrance.mp4"></video></div>
+<!-- Silent, cut from media/authenticpak-salt.mp4. Desktop plays the whole 90 s film (mine-film.mp4), phones a short loop behind the text (mine-entrance.mp4). To swap them, replace both files, mine-entrance.jpg and mine-glow.jpg. Help: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video -->
+<div class="arch"><video muted loop playsinline preload="none" poster="/media/mine-entrance.jpg" aria-hidden="true" tabindex="-1" data-src="/media/mine-entrance.mp4" data-film="/media/mine-film.mp4"></video></div>
 </div></div>
 <div class="news"><div class="wrap"><p>In the news: <a href="https://www.economist.com/interactive/christmas-specials/2026/12/17/the-rocky-geopolitics-of-himalayan-pink-salt" target="_blank" rel="noopener">The rocky geopolitics of Himalayan pink salt</a>, <strong>The Economist</strong>, Christmas Specials 2026</p><ul><li>124 products</li><li>Bulk &amp; custom packing</li><li>Full export documentation</li></ul></div></div>
 <main>
@@ -301,13 +304,13 @@ footer.sf{background:var(--g2);color:#dfeae3;padding:44px 0 22px;font-size:15px;
 var $=function(s,r){return (r||document).querySelector(s)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var calm=matchMedia("(prefers-reduced-motion:reduce)").matches,slow=navigator.connection&&navigator.connection.saveData;
 /* Entrance loop: skipped for reduced motion and data saver, paused off screen */
-var v=$(".arch video");if(!calm&&!slow){v.src=v.dataset.src;new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(v)}
+var v=$(".arch video");if(!calm&&!slow){v.src=matchMedia("(max-width:860px)").matches?v.dataset.src:v.dataset.film;new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(v)}
 /* Carousels: arrows and type buttons */
 all(".rail").forEach(function(w){var g=$(".grid",w);function mk(c,t,d){var b=document.createElement("button");b.type="button";b.className="car-btn "+c;b.innerHTML=t;b.setAttribute("aria-label",c==="prev"?"Previous products":"Next products");b.onclick=function(){g.scrollBy({left:d*g.clientWidth*.9,behavior:calm?"auto":"smooth"})};w.appendChild(b);return b}
 var p=mk("prev","&#8249;",-1),n=mk("next","&#8250;",1);function upd(){p.disabled=g.scrollLeft<=4;n.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-12}g.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd()});
 all(".jump").forEach(function(j){var g=$(".grid",j.nextElementSibling);j.onclick=function(e){var b=e.target.closest("button"),c=b&&g.children[+b.dataset.jump];if(!c)return;all("button",j).forEach(function(x){x.classList.toggle("on",x===b)});g.scrollTo({left:c.offsetLeft-g.children[0].offsetLeft,behavior:calm?"auto":"smooth"})}});
 /* Glow room: lamps light when they come into view */
-var lo=new IntersectionObserver(function(es){var i=0;es.forEach(function(e){if(e.isIntersecting){e.target.querySelector(".lamp").style.transitionDelay=(i++*90)+"ms";e.target.classList.add("lit");lo.unobserve(e.target)}})},{threshold:.35});all(".glow .pcard").forEach(function(c){lo.observe(c)});
+var lo=new IntersectionObserver(function(es){var i=0;es.forEach(function(e){if(e.isIntersecting){var l=e.target.querySelector(".lamp");l.style.transitionDelay=(i++*90)+"ms";l.addEventListener("transitionend",function(){this.style.transitionDelay="";this.style.transitionDuration=".5s"},{once:true});e.target.classList.add("lit");lo.unobserve(e.target)}})},{threshold:.35});all(".glow .pcard").forEach(function(c){lo.observe(c)});
 /* Chamber marker */
 var ms=all(".map a"),so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ms.forEach(function(a){a.classList.toggle("on",a.hash==="#"+e.target.id)})})},{rootMargin:"-45% 0px -50%"});ms.forEach(function(a){var t=$(a.hash);if(t)so.observe(t)});
 /* Loading dock: fills the quote form. Add packing choices here. */
