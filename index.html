@@ -129,8 +129,8 @@ footer.sf{background:var(--g2);color:#dfeae3;padding:44px 0 22px;font-size:15px;
 <p class="sub">Himalayan pink salt from Khewra, Pakistan: for your kitchen, your lamps, your bath and your walls. Order one piece or fill a container.</p>
 <div class="doors"><a class="door" href="#gifts"><b>Shop for home</b><span>Salt from $5.99, lamps from $19.99</span><i>Come in</i></a><a class="door b" href="#packaging"><b>Buy in bulk</b><span>Bags, pallets, containers, your own label</span><i>To the loading dock</i></a></div>
 </div>
-<!-- Silent loop cut from media/authenticpak-salt.mp4. To swap it, replace media/mine-entrance.mp4, mine-entrance.jpg and mine-glow.jpg. Help: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video -->
-<div class="arch"><video muted loop playsinline preload="none" poster="/media/mine-entrance.jpg" aria-hidden="true" tabindex="-1" data-src="/media/mine-entrance.mp4"></video></div>
+<!-- Silent, cut from media/authenticpak-salt.mp4. Desktop plays the whole 90 s film (mine-film.mp4), phones a short loop behind the text (mine-entrance.mp4). To swap them, replace both files, mine-entrance.jpg and mine-glow.jpg. Help: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video -->
+<div class="arch"><video muted loop playsinline preload="none" poster="/media/mine-entrance.jpg" aria-hidden="true" tabindex="-1" data-src="/media/mine-entrance.mp4" data-film="/media/mine-film.mp4"></video></div>
 </div></div>
 <div class="news"><div class="wrap"><p>In the news: <a href="https://www.economist.com/interactive/christmas-specials/2026/12/17/the-rocky-geopolitics-of-himalayan-pink-salt" target="_blank" rel="noopener">The rocky geopolitics of Himalayan pink salt</a>, <strong>The Economist</strong>, Christmas Specials 2026</p><ul><li>124 products</li><li>Bulk &amp; custom packing</li><li>Full export documentation</li></ul></div></div>
 <main>
@@ -304,7 +304,7 @@ footer.sf{background:var(--g2);color:#dfeae3;padding:44px 0 22px;font-size:15px;
 var $=function(s,r){return (r||document).querySelector(s)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var calm=matchMedia("(prefers-reduced-motion:reduce)").matches,slow=navigator.connection&&navigator.connection.saveData;
 /* Entrance loop: skipped for reduced motion and data saver, paused off screen */
-var v=$(".arch video");if(!calm&&!slow){v.src=v.dataset.src;new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(v)}
+var v=$(".arch video");if(!calm&&!slow){v.src=matchMedia("(max-width:860px)").matches?v.dataset.src:v.dataset.film;new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(v)}
 /* Carousels: arrows and type buttons */
 all(".rail").forEach(function(w){var g=$(".grid",w);function mk(c,t,d){var b=document.createElement("button");b.type="button";b.className="car-btn "+c;b.innerHTML=t;b.setAttribute("aria-label",c==="prev"?"Previous products":"Next products");b.onclick=function(){g.scrollBy({left:d*g.clientWidth*.9,behavior:calm?"auto":"smooth"})};w.appendChild(b);return b}
 var p=mk("prev","&#8249;",-1),n=mk("next","&#8250;",1);function upd(){p.disabled=g.scrollLeft<=4;n.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-12}g.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd()});

@@ -36,7 +36,7 @@ The `shower-spa-salt` group in `product.html` has `"hidden": true` because it ha
 
 ## Home page: "Walk into the mine"
 Each section of `index.html` is a chamber: gifts, kitchen, glow room, spa, build, animals, loading dock. Colours are the `.c0` to `.c7` rules in the page styles.
-- **Entrance loop:** `media/mine-entrance.mp4` (with `mine-entrance.jpg` and `mine-glow.jpg`) is cut from `media/authenticpak-salt.mp4`. Replace all three to change it.
+- **Entrance loop:** `media/mine-entrance.mp4` (with `mine-entrance.jpg` and `mine-glow.jpg`) is cut from `media/authenticpak-salt.mp4`. Replace all three to change it. Screens wider than 860px play `media/mine-film.mp4` instead: the whole 90-second film, cropped to the arch.
 - **Glow room:** lamp photos need a plain white background; the page tints the white into lamp light.
 - **Loading dock:** fills in the quote form. Packing choices are in `packs`, in the script near the end of the page.
 - Heading font: Marcellus (`fonts/`, [SIL Open Font License](https://openfontlicense.org/)).
